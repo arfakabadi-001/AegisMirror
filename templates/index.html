@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AegisMirror Terminal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h2>AegisMirror Deception Terminal</h2>
+
+<div id="terminal"></div>
+
+<input type="text" id="commandInput" placeholder="Enter command...">
+
+<button onclick="sendCommand()">Run</button>
+
+<script>
+
+function sendCommand(){
+
+    let cmd = document.getElementById("commandInput").value
+
+    fetch("/command",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({command:cmd})
+    })
+    .then(res=>res.json())
+    .then(data=>{
+
+        let terminal=document.getElementById("terminal")
+
+        terminal.innerHTML+="<p>> "+cmd+"</p>"
+
+        if(data.files){
+            terminal.innerHTML+="<p>"+data.files.join("<br>")+"</p>"
+        }
+
+        if(data.content){
+            terminal.innerHTML+="<p>"+data.content+"</p>"
+        }
+
+        if(data.response){
+            terminal.innerHTML+="<p>"+data.response+"</p>"
+        }
+
+    })
+}
+
+</script>
+
+</body>
+</html>
